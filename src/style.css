@@ -141,7 +141,7 @@ small {
   border: 1px solid #cfb77b66;
   border-radius: 8px;
   padding: 8px;
-  resize: vertical;
+  resize: none;
 }
 .card-actions {
   display: flex;

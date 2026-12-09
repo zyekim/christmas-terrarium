@@ -124,7 +124,7 @@ function draw(canvas: HTMLCanvasElement) {
   lines.forEach((line, index) => g.fillText(line, 400, 719 + index * step));
   g.restore();
   g.font = "italic 40px Georgia";
-  g.fillText("Happy New Year", 400, 952);
+  g.fillText("&Happy New 2027", 400, 952);
 }
 function redraw() {
   draw(large);
