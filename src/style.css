@@ -1,0 +1,222 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #141c1b;
+  color: #f5efdd;
+  font-family: system-ui, sans-serif;
+}
+main {
+  isolation: isolate;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 5vw, 72px);
+  background:
+    radial-gradient(circle at 79% 13%, #ffc56c80 0%, transparent 1.6%),
+    radial-gradient(circle at 89% 22%, #ffbc5270 0%, transparent 1.15%),
+    radial-gradient(circle at 93% 13%, #ffb24a8a 0%, transparent 1.35%),
+    radial-gradient(circle at 67% 10%, #ffc16580 0%, transparent 1.25%),
+    radial-gradient(ellipse at 82% 27%, #885734 0%, transparent 44%),
+    linear-gradient(155deg, #293d45, #172722 52%, #554233 100%);
+}
+#scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  touch-action: none;
+  cursor: grab;
+}
+#scene:active {
+  cursor: grabbing;
+}
+canvas {
+  display: block;
+}
+header,
+footer {
+  pointer-events: none;
+}
+header {
+  align-self: flex-start;
+}
+h1 {
+  font-family: Georgia, "Batang", serif;
+  font-size: clamp(36px, 6vw, 88px);
+  letter-spacing: -0.07em;
+  font-weight: 400;
+  line-height: 1.03;
+  margin: 0;
+}
+header p {
+  color: #dac89a;
+  font:
+    italic 17px Georgia,
+    serif;
+  letter-spacing: 0.05em;
+  margin: 0 0 13px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+}
+.controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  background: #102629e8;
+  border: 1px solid #9cb8a55c;
+  border-radius: 99px;
+  padding: 10px 15px;
+  min-height: 44px;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  color: #ffe8ad;
+  border-color: #d7af6b;
+}
+button:focus-visible,
+#scene:focus-visible {
+  outline: 2px solid #ffe8ad;
+  outline-offset: -2px;
+}
+small {
+  font-size: 13px;
+  color: #d0dbcc;
+  text-align: right;
+}
+#status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+}
+#status[hidden] {
+  display: none;
+}
+@media (max-width: 660px) {
+  footer {
+    flex-direction: column;
+    align-items: center;
+  }
+  header {
+    align-self: center;
+    text-align: center;
+  }
+  main {
+    padding-block: 32px 24px;
+  }
+}
+#large-card {
+  width: 100%;
+  height: auto;
+  max-height: 58dvh;
+  object-fit: contain;
+}
+.letter-input {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.letter-input textarea {
+  font: inherit;
+  color: inherit;
+  background: #102629;
+  border: 1px solid #cfb77b66;
+  border-radius: 8px;
+  padding: 8px;
+  resize: vertical;
+}
+.card-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.audio-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.carol-control {
+  position: relative;
+}
+.volume-panel {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  padding-bottom: 5px;
+  visibility: hidden;
+}
+.volume-panel label {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 10px 7px;
+  background: #102629;
+  border: 1px solid #9cb8a578;
+  border-radius: 16px;
+  font-size: 12px;
+}
+.volume-panel input {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  inline-size: 105px;
+  block-size: 26px;
+  accent-color: #edcc88;
+}
+.audio-controls[data-open="true"] .volume-panel {
+  visibility: visible;
+}
+@media (hover: hover) {
+  .audio-controls:hover .volume-panel,
+  .audio-controls:focus-within .volume-panel {
+    visibility: visible;
+  }
+}
+@media (hover: none) {
+  .audio-controls:has(#music[aria-pressed="true"]) .volume-panel {
+    visibility: visible;
+  }
+}
+dialog {
+  max-width: min(92vw, 470px);
+  max-height: 94dvh;
+  background: #182824;
+  color: #fff4dd;
+  border: 1px solid #ccab74;
+  border-radius: 18px;
+  padding: 14px;
+}
+dialog::backdrop {
+  background: #071514df;
+}
+#card-status {
+  min-height: 1.3em;
+  font-size: 13px;
+}
+dialog a {
+  color: #f5d88e;
+}
+#share-url {
+  width: 100%;
+  margin-block: 6px;
+}
