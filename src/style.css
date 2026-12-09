@@ -121,7 +121,8 @@ small {
     padding-block: 32px 24px;
   }
 }
-#large-card {
+#large-card,
+#received-card {
   width: 100%;
   height: auto;
   max-height: 58dvh;
@@ -144,6 +145,7 @@ small {
 }
 .card-actions {
   display: flex;
+  align-items: center;
   gap: 7px;
   justify-content: center;
   flex-wrap: wrap;

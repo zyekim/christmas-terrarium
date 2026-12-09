@@ -193,7 +193,8 @@ async function loadSharedPhoto() {
 letter.oninput = () => {
   redraw();
 };
-get("open-card").onclick = () => dialog.showModal();
+const receivedDialog = document.querySelector<HTMLDialogElement>("#received-card-dialog");
+get("open-card").onclick = () => (receivedDialog ?? dialog).showModal();
 get("close-card").onclick = () => dialog.close();
 get("pick-photo").onclick = () => get<HTMLInputElement>("photo").click();
 const fileInput = get<HTMLInputElement>("photo");
@@ -327,3 +328,6 @@ volumeInput.oninput = () => setVolume(Number(volumeInput.value) / 100);
 window.addEventListener("hashchange", loadSharedPhoto);
 redraw();
 loadSharedPhoto();
+if (!receivedDialog && new URLSearchParams(location.search).get("compose") === "1") {
+  dialog.showModal();
+}

@@ -1,4 +1,7 @@
 export function App() {
+  const receivedCard = /^\/card\/[A-Za-z0-9_-]{16}$/.test(location.pathname);
+  const receivedPng = `${location.pathname}.png`;
+
   return (
     <main>
       <div
@@ -40,6 +43,27 @@ export function App() {
         <input id="photo" type="file" accept="image/*" hidden />
         <p id="card-status" role="status"></p>
       </dialog>
+      {receivedCard && (
+        <dialog id="received-card-dialog" aria-label="받은 크리스마스 편지">
+          <img
+            id="received-card"
+            src={receivedPng}
+            width={800}
+            height={1000}
+            loading="lazy"
+            alt="받은 크리스마스 편지"
+          />
+          <div className="card-actions">
+            <a href={receivedPng} download="christmas-card-2027.png">
+              PNG 저장
+            </a>
+            <a href="/?compose=1">나도 보내기</a>
+            <form method="dialog">
+              <button>닫기</button>
+            </form>
+          </div>
+        </dialog>
+      )}
       <footer>
         <div className="controls">
           <button id="light" aria-pressed="true">
@@ -64,7 +88,9 @@ export function App() {
               </div>
             </div>
           </div>
-          <button id="open-card">편지 열기</button>
+          <button id="open-card">
+            {receivedCard ? "카드 열어보기" : "편지 열기"}
+          </button>
           <button id="reset">처음 시점</button>
         </div>
         <small>드래그로 회전 · 휠 또는 두 손가락으로 확대</small>

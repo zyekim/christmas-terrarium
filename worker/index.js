@@ -68,9 +68,10 @@ export default {
       }
       if (!(await env.BUCKET.head(key)))
         return new Response("편지를 찾을 수 없어요.", {status: 404});
-      const image = url.origin + pathname + ".png";
-      const title = "유리병 속 첫눈 | 2027 크리스마스 편지";
-      const page = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><meta name="description" content="겨울 숲에서 온 크리스마스 편지"><meta property="og:title" content="${title}"><meta property="og:description" content="겨울 숲에서 온 크리스마스 편지"><meta property="og:image" content="${url.origin}/og-card.png"><meta name="twitter:card" content="summary_large_image"><style>body{background:#172b28;color:#fff4de;font-family:system-ui;margin:0;padding:24px;display:grid;justify-items:center;gap:16px}img{display:block;max-width:min(100%,480px);height:auto}a{color:inherit;padding:8px}</style></head><body><img src="${pathname}.png" width="800" height="1000" alt="받은 크리스마스 편지"><nav><a href="${pathname}.png" download="christmas-card-2027.png">PNG 저장</a><a href="/">나도 편지 만들기</a></nav></body></html>`;
+      const app = new TextDecoder().decode(
+        Uint8Array.from(atob(assets["/"][1]), (character) => character.charCodeAt(0)),
+      );
+      const page = app.replace("<head>", '<head><base href="/">');
       return new Response(request.method === "HEAD" ? null : page, {
         headers: {
           "content-type": "text/html; charset=utf-8",
