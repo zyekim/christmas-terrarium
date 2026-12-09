@@ -131,7 +131,7 @@ small {
   display: grid;
   gap: 5px;
   font-size: 14px;
-  margin-top: 12px;
+  margin-top: 20px;
 }
 .letter-input textarea {
   font: inherit;
