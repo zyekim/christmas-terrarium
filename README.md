@@ -1,6 +1,6 @@
 # 유리병 속 첫눈
 
-React, TypeScript, Vite로 실행하는 겨울 테라리움과 2027 크리스마스 편지입니다.
+React, TypeScript, Vite로 실행하는 겨울 테라리움과 2026 크리스마스 편지입니다.
 
 ```sh
 npm ci
