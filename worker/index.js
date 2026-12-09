@@ -38,8 +38,6 @@ export default {
     const url = new URL(request.url);
     const {pathname} = url;
     if (pathname === "/api/cards" && request.method === "POST") {
-      if (!request.headers.get("oai-authenticated-user-id"))
-        return json({error: "sign_in"}, 401);
       if (request.headers.get("origin") !== url.origin)
         return json({error: "origin"}, 403);
       const bytes = await readPng(request);

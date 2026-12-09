@@ -272,17 +272,6 @@ shareButton.onclick = async () => {
         headers: {"content-type": "image/png"},
         body: blob,
       });
-      if (response.status === 401) {
-        status.textContent =
-          "편지 링크를 만들려면 로그인해 주세요. 편지는 PNG로 저장할 수 있어요.";
-        const link = document.createElement("a");
-        link.href = "/signin-with-chatgpt?return_to=%2F";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = " 로그인 열기";
-        status.append(link);
-        return;
-      }
       if (!response.ok) throw new Error("Could not save card");
       const {path} = (await response.json()) as {path: string};
       const url = new URL(path, location.origin).href;
