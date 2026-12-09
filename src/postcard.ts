@@ -55,7 +55,7 @@ function draw(canvas: HTMLCanvasElement) {
   g.fillText("Merry Christmas", 400, 121);
   g.fillStyle = "#fff1d2";
   g.font = "43px Georgia";
-  g.fillText("2027", 400, 188);
+  g.fillText("&Happy New 2027", 400, 188);
   if (photo) {
     const scale = Math.min(624 / photo.width, 410 / photo.height);
     const w = photo.width * scale,
@@ -124,7 +124,7 @@ function draw(canvas: HTMLCanvasElement) {
   lines.forEach((line, index) => g.fillText(line, 400, 719 + index * step));
   g.restore();
   g.font = "italic 40px Georgia";
-  g.fillText("&Happy New 2027", 400, 952);
+  g.fillText("Happy New Year", 400, 952);
 }
 function redraw() {
   draw(large);
